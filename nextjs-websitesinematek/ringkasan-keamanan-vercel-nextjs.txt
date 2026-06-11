@@ -1,0 +1,32 @@
+RINGKASAN PANDUAN KEAMANAN (CYBERSECURITY REINFORCEMENT)
+Aplikasi: Next.js | Deployment: Vercel | CMS: Sanity.io | Database: Supabase
+========================================================================
+
+1. SUPABASE (Keamanan Data List Film & Form Kunjungan)
+------------------------------------------------------------------------
+* Wajib Aktifkan RLS (Row Level Security): Jangan biarkan tabel terbuka tanpa proteksi.
+  - Tabel 'film': Set policy SELECT untuk publik (anon), sedangkan INSERT/UPDATE/DELETE hanya untuk Admin.
+  - Tabel 'kunjungan': Set policy INSERT untuk publik (anon), tetapi kunci akses SELECT agar data pendaftar tidak bisa diintip orang lain.
+* Pemisahan API Key: 
+  - NEXT_PUBLIC_SUPABASE_ANON_KEY: Aman ditaruh di frontend (dikontrol oleh RLS).
+  - SUPABASE_SERVICE_ROLE_KEY: JANGAN beri prefix NEXT_PUBLIC_. Simpan hanya di server-side untuk bypass RLS secara aman saat dibutuhkan admin.
+
+2. SANITY.IO (Keamanan Konten Berita & Artikel)
+------------------------------------------------------------------------
+* API Token Read-Only: Gunakan token dengan role "Viewer" untuk website publik. Hindari token Editor/Admin di kode Next.js.
+* Proteksi Webhook Revalidasi: Gunakan 'Secret Token' pada webhook Sanity untuk memvalidasi request revalidasi (ISR) di Next.js agar terhindar dari serangan bot/DDoS.
+* Render Aman: Gunakan library resmi '@portabletext/react' untuk menampilkan artikel guna menghindari celah XSS (Cross-Site Scripting) secara otomatis.
+
+3. NEXT.JS & VERCEL (Keamanan Aplikasi & Infrastruktur)
+------------------------------------------------------------------------
+* Gunakan Jamstack / Keamanan Statis (ISR/SSG):
+  - Ambil data film & berita di sisi server (Server Components / getStaticProps) dengan metode ISR (Incremental Static Regeneration).
+  - Efek: Pengunjung hanya membaca file HTML/JSON statis dari CDN Vercel. Database Supabase & Sanity terisolasi penuh dari publik, bebas dari scraping massal.
+* Atur Security Headers (next.config.js):
+  - Pasang Content Security Policy (CSP) untuk membatasi asal eksekusi skrip (mencegah website hijack/pengalihan situs).
+  - Pasang X-Frame-Options: 'DENY' untuk mencegah Clickjacking.
+* Vercel Rate Limiting: Aktifkan limitasi request khusus pada endpoint Form Kunjungan demi mencegah spamming bot.
+* Benteng Akun (Mencegah Takeover): Wajibkan 2FA (Two-Factor Authentication) pada semua akun tim: GitHub, Vercel, Supabase, dan Sanity.
+
+========================================================================
+Dibuat pada: Juni 2026

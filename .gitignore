@@ -1,0 +1,15 @@
+# Mengabaikan node_modules di folder mana pun
+**/node_modules
+
+# Next.js (bawaan dari folder nextjs-app)
+nextjs-app/.next/
+nextjs-app/out/
+nextjs-app/.env*.local
+
+# Sanity Studio (bawaan dari folder sanity-studio)
+sanity-studio/dist/
+sanity-studio/.env*.local
+
+# File sampah sistem
+.DS_Store
+*.log
