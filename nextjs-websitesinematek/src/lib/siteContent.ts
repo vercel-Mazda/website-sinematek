@@ -2,6 +2,7 @@ export const navItems = [
   { label: 'About', href: '/about' },
   { label: 'Organizations', href: '/organizations' },
   { label: 'Building Information', href: '/building' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Library', href: '/library' },
   { label: 'News', href: '/news' },
   { label: 'Articles', href: '/articles' },
@@ -32,6 +33,13 @@ export const organizationItems = [
     name: 'Innovation Lab',
     category: 'Prototype studio',
     summary: 'A hands-on workspace for digital experiments, evidence sharing, and future-ready services.',
+  },
+] as const
+
+export const galleryHighlights = [
+  {
+    title: 'Gallery collection',
+    body: 'Showcase your photo highlights with title, description, and location details.',
   },
 ] as const
 

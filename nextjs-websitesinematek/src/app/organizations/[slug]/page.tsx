@@ -6,7 +6,16 @@ import { SiteShell } from '@/components/site-shell'
 import { client } from '@/sanity/client'
 import { urlFor } from '@/lib/sanityImage'
 
-const ORGANIZATIONS_QUERY = `*[_type == "organization"]{_id, title, heroImage, category, summary} | order(title asc)`
+const ORGANIZATIONS_QUERY = `*[_type == "organization"]{_id, title, heroImage, gallery, category, summary, description} | order(title asc)`
+
+function getPortableText(blocks: any[] = []) {
+  return blocks
+    .flatMap((block: any) => block.children ?? [])
+    .map((child: any) => child.text)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
 
 function slugify(value: string) {
   return value
@@ -44,6 +53,24 @@ export default async function OrganizationDetailPage({ params }: { params: Promi
           <p className="text-sm uppercase tracking-[0.35em] text-cyan-100">{item.category}</p>
           <h1 className="mt-3 text-4xl font-semibold text-white sm:text-5xl">{item.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-200">{item.summary}</p>
+          {getPortableText(item.description) ? (
+            <p className="mt-4 max-w-3xl text-slate-200">{getPortableText(item.description)}</p>
+          ) : null}
+          {item.gallery?.length ? (
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {item.gallery.map((photo: any, index: number) => (
+                <div key={`${item._id}-${index}`} className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
+                  <Image
+                    src={urlFor(photo).width(1200).url()}
+                    alt={`${item.title} photo ${index + 1}`}
+                    width={1200}
+                    height={700}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : null}
         </article>
       </section>
     </SiteShell>

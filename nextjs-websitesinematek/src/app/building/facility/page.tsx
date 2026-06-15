@@ -1,9 +1,11 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { SiteShell } from '@/components/site-shell'
 import { client } from '@/sanity/client'
+import { urlFor } from '@/lib/sanityImage'
 
-const BUILDING_QUERY = `*[_type == "building"]{_id, title, location, facilities, description} | order(title asc)`
+const BUILDING_QUERY = `*[_type == "building"]{_id, title, location, facilities[] {name, description, photo}, description} | order(title asc)`
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -13,8 +15,10 @@ export default async function BuildingFacilityPage() {
 
   const facilityItems = buildings
     .flatMap((item) =>
-      (item.facilities ?? []).map((facility: string) => ({
-        label: facility,
+      (item.facilities ?? []).map((facility: any) => ({
+        label: typeof facility === 'string' ? facility : facility?.name,
+        description: typeof facility === 'string' ? '' : facility?.description,
+        photo: typeof facility === 'string' ? null : facility?.photo,
         building: item.title,
         location: item.location,
       }))
@@ -42,10 +46,29 @@ export default async function BuildingFacilityPage() {
               <h2 className="mt-3 text-2xl font-semibold text-white">{item.title}</h2>
               {item.location ? <p className="mt-3 text-slate-200">{item.location}</p> : null}
               {item.facilities?.length ? (
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-100">
-                  {item.facilities.map((facility: string) => (
-                    <li key={`${item._id}-${facility}`}>{facility}</li>
-                  ))}
+                <ul className="mt-4 space-y-3 text-slate-100">
+                  {item.facilities.map((facility: any, index: number) => {
+                    const name = typeof facility === 'string' ? facility : facility?.name
+                    const description = typeof facility === 'string' ? '' : facility?.description
+
+                    return (
+                      <li key={`${item._id}-${name || index}`} className="rounded-2xl border border-white/10 bg-black/20 p-3">
+                        <p className="font-semibold text-white">{name}</p>
+                        {description ? <p className="mt-1 text-sm text-slate-200">{description}</p> : null}
+                        {facility?.photo ? (
+                          <div className="mt-3 overflow-hidden rounded-xl border border-white/10">
+                            <Image
+                              src={urlFor(facility.photo).width(600).url()}
+                              alt={name}
+                              width={600}
+                              height={360}
+                              className="h-28 w-full object-cover"
+                            />
+                          </div>
+                        ) : null}
+                      </li>
+                    )
+                  })}
                 </ul>
               ) : (
                 <p className="mt-4 text-sm text-slate-300">No facility entries are available for this building yet.</p>
@@ -62,7 +85,19 @@ export default async function BuildingFacilityPage() {
               <li key={`${entry.building}-${entry.label}`} className="rounded-2xl border border-white/10 bg-black/20 p-4 text-slate-100">
                 <p className="text-sm uppercase tracking-[0.25em] text-cyan-100">{entry.building}</p>
                 <p className="mt-2 font-medium text-white">{entry.label}</p>
-                {entry.location ? <p className="mt-1 text-sm text-slate-300">{entry.location}</p> : null}
+                {entry.description ? <p className="mt-2 text-sm text-slate-200">{entry.description}</p> : null}
+                {entry.photo ? (
+                  <div className="mt-3 overflow-hidden rounded-xl border border-white/10">
+                    <Image
+                      src={urlFor(entry.photo).width(600).url()}
+                      alt={entry.label}
+                      width={600}
+                      height={360}
+                      className="h-24 w-full object-cover"
+                    />
+                  </div>
+                ) : null}
+                {entry.location ? <p className="mt-2 text-sm text-slate-300">{entry.location}</p> : null}
               </li>
             ))}
           </ul>

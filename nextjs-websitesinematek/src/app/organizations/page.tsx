@@ -5,7 +5,16 @@ import { SiteShell } from '@/components/site-shell'
 import { client } from '@/sanity/client'
 import { urlFor } from '@/lib/sanityImage'
 
-const ORGANIZATIONS_QUERY = `*[_type == "organization"]{_id, title, heroImage, category, summary} | order(title asc)`
+const ORGANIZATIONS_QUERY = `*[_type == "organization"]{_id, title, heroImage, gallery, category, summary, description} | order(title asc)`
+
+function getPortableText(blocks: any[] = []) {
+  return blocks
+    .flatMap((block: any) => block.children ?? [])
+    .map((child: any) => child.text)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -38,7 +47,22 @@ export default async function OrganizationsPage() {
               ) : null}
               <p className="text-sm uppercase tracking-[0.35em] text-cyan-100">{item.category}</p>
               <h2 className="mt-3 text-2xl font-semibold text-white">{item.title}</h2>
-              <p className="mt-3 text-slate-200">{item.summary}</p>
+              <p className="mt-3 text-slate-200">{item.summary || getPortableText(item.description)}</p>
+              {item.gallery?.length ? (
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  {item.gallery.slice(0, 4).map((photo: any, index: number) => (
+                    <div key={`${item._id}-${index}`} className="overflow-hidden rounded-2xl border border-white/10 bg-black/20">
+                      <Image
+                        src={urlFor(photo).width(600).url()}
+                        alt={`${item.title} photo ${index + 1}`}
+                        width={600}
+                        height={400}
+                        className="h-24 w-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
               <Link
                 href={`/organizations/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}
                 className="mt-6 inline-flex rounded-full bg-cyan-400/15 px-4 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/25"
