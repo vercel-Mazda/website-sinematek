@@ -34,6 +34,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        // Redirect old path with space to new hyphenated path
+        source: '/building info/:path*',
+        destination: '/building-info/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

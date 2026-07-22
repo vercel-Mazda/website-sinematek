@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "checkslug": "pnpm tsx scripts/checkslug.ts",
+    "upload-images": "pnpm tsx scripts/upload-and-attach.ts"
   },
   "dependencies": {
     "@sanity/image-url": "^2.1.1",
@@ -21,9 +23,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.22.4",
+    "typescript": "^5.9.3"
   }
 }

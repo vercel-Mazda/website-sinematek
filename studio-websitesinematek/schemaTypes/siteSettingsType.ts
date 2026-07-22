@@ -1,8 +1,8 @@
 import { defineField, defineType } from 'sanity'
 
 export const siteSettingsType = defineType({
-  name: 'siteSettings',
-  title: 'Site Settings',
+  name: 'library',
+  title: 'Perpustakaan',
   type: 'document',
   fields: [
     defineField({

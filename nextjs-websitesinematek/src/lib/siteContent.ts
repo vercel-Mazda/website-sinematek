@@ -1,12 +1,25 @@
-export const navItems = [
-  { label: 'About', href: '/about' },
-  { label: 'Organizations', href: '/organizations' },
-  { label: 'Building Information', href: '/building' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Library', href: '/library' },
-  { label: 'News', href: '/news' },
-  { label: 'Articles', href: '/articles' },
-  { label: 'Contact', href: '#contact' },
+export const navGroups = [
+  {
+    label: 'Ecosystem',
+    items: [
+      { label: 'Organisasi', href: '/organizations' },
+      { label: 'Gedung', href: '/building' },
+      { label: 'Perpustakaan', href: '/library' },
+    ],
+  },
+  {
+    label: 'Educational',
+    items: [
+      { label: 'Berita', href: '/news' },
+      { label: 'Artikel', href: '/articles' },
+      { label: 'Galeri', href: '/gallery' },
+    ],
+  },
+] as const
+
+export const quickLinks = [
+  { label: 'Tentang', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ] as const
 
 export const organizationItems = [

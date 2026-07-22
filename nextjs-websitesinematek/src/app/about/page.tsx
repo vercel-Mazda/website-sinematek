@@ -34,9 +34,8 @@ export default async function AboutPage() {
     <SiteShell>
       <section className="mx-auto flex min-h-[70vh] max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-4">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">About</p>
-          <h1 className="text-4xl font-semibold text-white sm:text-5xl">{about?.title ?? 'About Sinematek'}</h1>
-          <p className="text-lg text-slate-200">This page is now driven by the Sanity About document instead of the old landing-page placeholder.</p>
+          <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">Tentang</p>
+          <h1 className="text-4xl font-semibold text-white sm:text-5xl">{about?.title ?? 'Tentang Sinematek'}</h1>
         </div>
 
         {about?.heroImage ? (
@@ -52,7 +51,6 @@ export default async function AboutPage() {
         ) : null}
 
         <article className="rounded-[32px] border border-white/10 bg-white/8 p-8 shadow-2xl shadow-black/30 backdrop-blur-md sm:p-10">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-100">Sanity-managed content</p>
 
           {about?.body?.length ? (
             <div className="mt-6 space-y-6 text-slate-100">

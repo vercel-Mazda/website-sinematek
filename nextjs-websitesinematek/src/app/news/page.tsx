@@ -17,9 +17,9 @@ export default async function NewsPage() {
     <SiteShell>
       <section className="mx-auto flex min-h-[70vh] max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-4">
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">News</p>
-          <h1 className="text-4xl font-semibold text-white sm:text-5xl">Dynamic news entries for the site</h1>
-          <p className="text-lg text-slate-200">This section is set up as the dynamic page area for the newsroom and announcements.</p>
+          <p className="text-sm uppercase tracking-[0.35em] text-cyan-200">Berita</p>
+          <h1 className="text-4xl font-semibold text-white sm:text-5xl">Berita</h1>
+          <p className="text-lg text-slate-200">Berita terbaru sekitar YPPHUI</p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">

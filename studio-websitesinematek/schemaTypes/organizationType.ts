@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export const organizationType = defineType({
   name: 'organization',
-  title: 'Organization',
+  title: 'Organisasi',
   type: 'document',
   fields: [
     defineField({
@@ -10,6 +10,29 @@ export const organizationType = defineType({
       title: 'Organization Name',
       type: 'string',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+        maxLength: 96,
+        slugify: (input) =>
+          input
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[^a-z0-9\-]/g, '')
+            .replace(/(^-|-$)/g, ''),
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'order',
+      title: 'Display Order',
+      type: 'number',
+      validation: (Rule) => Rule.required().min(0),
+      description: 'Lower numbers appear earlier on the organizations page.',
     }),
     defineField({
       name: 'heroImage',

@@ -2,16 +2,12 @@
 
 :root {
   color-scheme: light;
-  --background: #fffaf7;
+  --background: #fcf7f1;
   --foreground: #221a13;
-  --color-slate-100: #3b2d1f;
-  --color-slate-200: #4f4338;
-  --color-slate-300: #6d614d;
-  --color-slate-400: #8b7d69;
-  --color-slate-500: #a69a87;
-  --color-cyan-100: #d1b58d;
-  --color-cyan-400: #a67c52;
-  --color-white: #ffffff;
+  --surface: rgba(255, 255, 255, 0.9);
+  --border: rgba(120, 90, 60, 0.16);
+  --accent: #a67c52;
+  --accent-soft: #f6e8d8;
 }
 
 * { box-sizing: border-box; }
@@ -20,14 +16,14 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at top, rgba(166, 124, 82, 0.10), transparent 18%),
-    linear-gradient(180deg, #fffaf7 0%, #ffffff 45%, #fffaf7 100%);
+    radial-gradient(circle at top left, rgba(166, 124, 82, 0.16), transparent 24%),
+    linear-gradient(180deg, #fcf7f1 0%, #fffdf9 45%, #fcf7f1 100%);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 ::selection {
-  background: rgba(166, 124, 82, 0.18);
+  background: rgba(166, 124, 82, 0.22);
   color: #221a13;
 }
 
@@ -43,68 +39,6 @@ h3,
 strong,
 small {
   color: #221a13;
-}
-
-body .bg-white\/8,
-body .bg-white\/5,
-body .bg-slate-950\/50,
-body .bg-slate-950\/80,
-body .bg-black\/20,
-body .bg-black\/30,
-article.rounded-\[28px\],
-article.rounded-\[32px\],
-article.rounded-3xl,
-article.rounded-2xl,
-section.rounded-\[28px\],
-section.rounded-\[32px\],
-section.rounded-3xl,
-section.rounded-2xl {
-  background-color: rgba(255, 255, 255, 0.96) !important;
-  border-color: rgba(166, 124, 82, 0.18) !important;
-  box-shadow: 0 18px 40px rgba(120, 90, 60, 0.10) !important;
-}
-
-body .text-white,
-body .text-slate-100,
-body .text-slate-200,
-body .text-slate-300,
-body .text-slate-400 {
-  color: #221a13 !important;
-}
-
-body .text-cyan-100,
-body .text-cyan-200,
-body .text-cyan-50 {
-  color: #8a6240 !important;
-}
-
-body .bg-cyan-400\/15 {
-  background-color: rgba(166, 124, 82, 0.12) !important;
-  color: #8a6240 !important;
-}
-
-body .bg-cyan-400\/10 {
-  background-color: rgba(166, 124, 82, 0.10) !important;
-  color: #8a6240 !important;
-}
-
-body .border-cyan-400\/60,
-body .border-cyan-400\/70 {
-  border-color: rgba(166, 124, 82, 0.50) !important;
-}
-
-body .shadow-cyan-500\/10 {
-  box-shadow: 0 14px 30px rgba(166, 124, 82, 0.12) !important;
-}
-
-body .rounded-full {
-  border: 1px solid rgba(166, 124, 82, 0.18) !important;
-  transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
-}
-
-body .rounded-full:hover {
-  transform: translateY(-1px);
-  border-color: rgba(166, 124, 82, 0.45) !important;
 }
 
 button,

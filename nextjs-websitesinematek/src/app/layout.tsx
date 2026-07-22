@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Sinematek Website',
-  description: 'A Next.js and Sanity.io website for static and dynamic content.',
+  title: 'YPPHUI - Yayasan Pusat Perfilman Haji Usmar Ismail',
+  description: 'Merawat denyut nadi sinema Indonesia: melestarikan warisan emas sang pelopor, menyalakan inspirasi bagi mahakarya masa depan.',
 };
 
 export default function RootLayout({
@@ -25,9 +25,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
+
+

@@ -28,7 +28,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
   return (
     <SiteShell>
       <section className="mx-auto flex min-h-[70vh] max-w-5xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8">
-        <Link href="/news" className="text-sm text-cyan-100 hover:text-white">← Back to News</Link>
+        <Link href="/news" className="text-sm text-cyan-100 hover:text-white">← Kembali ke Berita</Link>
         <article className="rounded-3xl border border-white/10 bg-white/8 p-8 shadow-2xl shadow-black/30 backdrop-blur-md">
           {item.heroImage ? (
             <div className="mb-6 overflow-hidden rounded-3xl border border-white/10 bg-black/20">
@@ -41,7 +41,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
               />
             </div>
           ) : null}
-          <p className="text-sm uppercase tracking-[0.35em] text-cyan-100">News</p>
+          <p className="text-sm uppercase tracking-[0.35em] text-cyan-100">Berita</p>
           <h1 className="mt-3 text-4xl font-semibold text-white sm:text-5xl">{item.title}</h1>
           <p className="mt-2 text-sm text-slate-300">{new Date(item.publishedAt ?? Date.now()).toLocaleDateString()}</p>
           <p className="mt-4 max-w-3xl text-lg text-slate-200">{item.summary}</p>
