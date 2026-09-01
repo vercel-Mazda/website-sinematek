@@ -20,6 +20,10 @@ export const navGroups = [
 export const quickLinks = [
   { label: 'Tentang', href: '/about' },
   { label: 'Contact', href: '/contact' },
+  {
+    label: "Timeline",
+    href: "/timeline",
+  },
 ] as const
 
 export const organizationItems = [
