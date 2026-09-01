@@ -18,24 +18,25 @@ export const TIMELINE_QUERY = `
         supabaseId,
         description
       },
-    filmId
+    filmId,
+    personName
   }
 `;
 export async function getPosterBySupabaseId(id: number) {
-    return client.fetch(
-        `*[_type == "poster" && supabaseId == $id][0]{
+  return client.fetch(
+    `*[_type == "poster" && supabaseId == $id][0]{
             _id,
             supabaseId,
             description
         }`,
-        { id }
-    );
+    { id }
+  );
 }
 
 export async function getTimelineEntries() {
-    return client.fetch(
-        TIMELINE_QUERY,
-        {},
-        { next: { revalidate: 0 } }
-    );
+  return client.fetch(
+    TIMELINE_QUERY,
+    {},
+    { next: { revalidate: 0 } }
+  );
 }
