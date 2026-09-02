@@ -50,9 +50,15 @@ export default async function TimelinePage() {
     return (
         <SiteShell>
             <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-                <h1 className="text-4xl font-semibold text-stone-900">
-                    Sejarah Perfilman
-                </h1>
+                <div className="mb-10 border-b border-stone-200 pb-8">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-amber-800">
+                        Arsip Digital
+                    </p>
+
+                    <h1 className="font-serif text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
+                        Sejarah Perfilman
+                    </h1>
+                </div>
 
                 <TimelineContent
                     entries={sortedEntries}
