@@ -1,3 +1,8 @@
+# Vercel and local environment files
+.vercel/
+**/.vercel/
+**/.env*
+
 # Mengabaikan node_modules di folder mana pun
 **/node_modules
 
@@ -13,3 +18,5 @@ sanity-studio/.env*.local
 # File sampah sistem
 .DS_Store
 *.log
+.vercel
+.env*
