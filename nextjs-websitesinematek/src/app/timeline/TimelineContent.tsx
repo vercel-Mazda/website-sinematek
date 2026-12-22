@@ -253,7 +253,7 @@ export default function TimelineContent({
 
         const haystack = [
             entry.type === "article" ? entry.article?.title : null,
-            entry.type === "article" ? extractPlainText(entry.article?.summary) : null,
+            entry.type === "article" ? extractPlainText(entry.article?.excerpt) : null,
             film?.JUDUL_FILM,
             film?.PRODUKSI,
             poster?.title,
@@ -620,9 +620,9 @@ export default function TimelineContent({
                                                                 </Link>
                                                             </h2>
 
-                                                            {entry.article.summary && (
+                                                            {entry.article.excerpt && (
                                                                 <blockquote className="mt-2 border-l-2 border-stone-300 pl-3 text-sm italic leading-relaxed text-stone-600">
-                                                                    {entry.article.summary}
+                                                                    {entry.article.excerpt}
                                                                 </blockquote>
                                                             )}
                                                         </>
@@ -847,9 +847,9 @@ export default function TimelineContent({
                                                                 </Link>
                                                             </h2>
 
-                                                            {entry.article.summary ? (
+                                                            {entry.article.excerpt ? (
                                                                 <blockquote className="mt-3 line-clamp-3 border-l-2 border-stone-300 pl-3 text-sm italic leading-relaxed text-stone-600">
-                                                                    {entry.article.summary}
+                                                                    {entry.article.excerpt}
                                                                 </blockquote>
                                                             ) : null}
                                                         </>

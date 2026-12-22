@@ -6,8 +6,8 @@ import { client } from '@/sanity/client'
 import { urlFor } from '@/lib/sanityImage'
 
 const ABOUT_QUERY = `*[_type == "about"][0]{title, heroImage}`
-const NEWS_QUERY = `*[_type == "news"]{_id, title, heroImage, publishedAt, summary} | order(publishedAt desc)[0...3]`
-const ARTICLES_QUERY = `*[_type == "article"]{_id, title, heroImage, publishedAt, summary} | order(publishedAt desc)[0...3]`
+const NEWS_QUERY = `*[_type == "news"]{_id, title, "slug": slug.current, mainImage, publishedAt, excerpt} | order(publishedAt desc)[0...3]`
+const ARTICLES_QUERY = `*[_type == "article"]{_id, title, "slug": slug.current, mainImage, publishedAt, excerpt} | order(publishedAt desc)[0...3]`
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -36,6 +36,9 @@ export default async function HomePage() {
                 </Link>
                 <Link href="/building" className="rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-amber-700/40 hover:bg-amber-50">
                   Lihat fasilitas
+                </Link>
+                <Link href="https://search.pusatperfilman.com" target="_blank" rel="noreferrer" className="rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-amber-700/40 hover:bg-amber-50">
+                  Cari koleksi perfilman
                 </Link>
               </div>
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -91,7 +94,7 @@ export default async function HomePage() {
           </article>
 
           <article className="rounded-[28px] border border-stone-200/80 bg-white/90 p-6 shadow-[0_18px_40px_rgba(120,90,60,0.10)] backdrop-blur-md">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-800">Perpustakaan</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-800">Perpustakaan Sinematek</p>
             <h3 className="mt-3 text-xl font-semibold text-stone-900">Akses koleksi dan bahan referensi sinema</h3>
             <p className="mt-3 text-stone-700">Jelajahi pustaka yang memperkaya pengetahuan dan memperkuat praktik perfilman.</p>
             <Link href="/library" className="mt-5 inline-flex rounded-full border border-amber-800/20 bg-amber-50 px-4 py-2 text-sm font-semibold text-stone-900 transition hover:border-amber-800/40 hover:bg-amber-100">Lihat Perpustakaan</Link>
@@ -109,14 +112,14 @@ export default async function HomePage() {
             </div>
             <div className="mt-6 space-y-4">
               {newsItems?.length ? newsItems.map((item) => {
-                const slug = item.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+                const slug = item.slug || item.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
                 return (
                   <Link key={item._id} href={`/news/${slug}`} className="block">
                     <article className="rounded-2xl border border-white/10 bg-white/8 p-4 transition hover:bg-white/12">
-                      {item.heroImage ? (
+                      {item.mainImage ? (
                         <div className="mb-4 overflow-hidden rounded-2xl border border-white/10 bg-black/20">
                           <Image
-                            src={urlFor(item.heroImage).width(900).url()}
+                            src={urlFor(item.mainImage).width(900).url()}
                             alt={item.title}
                             width={900}
                             height={500}
@@ -126,7 +129,7 @@ export default async function HomePage() {
                       ) : null}
                       <p className="text-sm text-amber-200">{new Date(item.publishedAt ?? Date.now()).toLocaleDateString()}</p>
                       <h3 className="mt-2 text-xl font-semibold text-white">{item.title}</h3>
-                      <p className="mt-2 text-stone-300">{item.summary}</p>
+                      <p className="mt-2 text-stone-300">{item.excerpt}</p>
                     </article>
                   </Link>
                 )
@@ -146,14 +149,14 @@ export default async function HomePage() {
             </div>
             <div className="mt-6 space-y-4">
               {articleItems?.length ? articleItems.map((item) => {
-                const slug = item.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+                const slug = item.slug || item.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
                 return (
                   <Link key={item._id} href={`/articles/${slug}`} className="block">
                     <article className="rounded-2xl border border-stone-200 bg-stone-50 p-4 transition hover:-translate-y-0.5 hover:border-amber-800/25 hover:bg-amber-50/50">
-                      {item.heroImage ? (
+                      {item.mainImage ? (
                         <div className="mb-4 overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
                           <Image
-                            src={urlFor(item.heroImage).width(900).url()}
+                            src={urlFor(item.mainImage).width(900).url()}
                             alt={item.title}
                             width={900}
                             height={500}
@@ -163,7 +166,7 @@ export default async function HomePage() {
                       ) : null}
                       <p className="text-sm text-amber-800">{new Date(item.publishedAt ?? Date.now()).toLocaleDateString()}</p>
                       <h3 className="mt-2 text-xl font-semibold text-stone-900">{item.title}</h3>
-                      <p className="mt-2 text-stone-700">{item.summary}</p>
+                      <p className="mt-2 text-stone-700">{item.excerpt}</p>
                     </article>
                   </Link>
                 )

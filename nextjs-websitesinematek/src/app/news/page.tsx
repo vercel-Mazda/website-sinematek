@@ -5,7 +5,7 @@ import { SiteShell } from '@/components/site-shell'
 import { client } from '@/sanity/client'
 import { urlFor } from '@/lib/sanityImage'
 
-const NEWS_QUERY = `*[_type == "news"]{_id, title, heroImage, publishedAt, summary} | order(publishedAt desc)`
+const NEWS_QUERY = `*[_type == "news"]{_id, title, "slug": slug.current, mainImage, publishedAt, excerpt} | order(publishedAt desc)`
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -25,10 +25,10 @@ export default async function NewsPage() {
         <div className="grid gap-6 md:grid-cols-2">
           {newsItems.map((item) => (
             <article key={item._id} className="rounded-3xl border border-white/10 bg-white/8 p-6 shadow-2xl shadow-black/30 backdrop-blur-md">
-              {item.heroImage ? (
+              {item.mainImage ? (
                 <div className="mb-4 overflow-hidden rounded-3xl border border-white/10 bg-black/20">
                   <Image
-                    src={urlFor(item.heroImage).width(900).url()}
+                    src={urlFor(item.mainImage).width(900).url()}
                     alt={item.title}
                     width={900}
                     height={500}
@@ -38,8 +38,8 @@ export default async function NewsPage() {
               ) : null}
               <p className="text-sm text-cyan-100">{new Date(item.publishedAt ?? Date.now()).toLocaleDateString()}</p>
               <h2 className="mt-3 text-2xl font-semibold text-white">{item.title}</h2>
-              <p className="mt-3 text-slate-200">{item.summary}</p>
-              <Link href={`/news/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`} className="mt-6 inline-flex rounded-full bg-cyan-400/15 px-4 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/25">Read update</Link>
+              <p className="mt-3 text-slate-200">{item.excerpt}</p>
+              <Link href={`/news/${item.slug || item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`} className="mt-6 inline-flex rounded-full bg-cyan-400/15 px-4 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/25">Read update</Link>
             </article>
           ))}
         </div>

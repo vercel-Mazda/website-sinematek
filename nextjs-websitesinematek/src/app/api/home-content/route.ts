@@ -13,18 +13,20 @@ const ALLOWED_ORIGINS = new Set([
 const NEWS_QUERY = defineQuery(`
   *[_type == "news"] | order(publishedAt desc)[0...3] {
     title,
-    summary,
+    "slug": slug.current,
+    excerpt,
     publishedAt,
-    heroImage
+    mainImage
   }
 `)
 
 const ARTICLES_QUERY = defineQuery(`
   *[_type == "article"] | order(publishedAt desc)[0...3] {
     title,
-    summary,
+    "slug": slug.current,
+    excerpt,
     publishedAt,
-    heroImage
+    mainImage
   }
 `)
 
@@ -32,9 +34,10 @@ type ContentType = 'news' | 'articles'
 
 type SanityCard = {
   title: string
-  summary?: string | null
+  slug?: string | null
+  excerpt?: string | null
   publishedAt?: string | null
-  heroImage?: {
+  mainImage?: {
     asset?: {
       _ref?: string
       _id?: string
@@ -68,14 +71,14 @@ function responseHeaders(origin: string | null) {
 
 function toCards(items: SanityCard[], type: ContentType) {
   return items.map((item) => {
-    const slug = slugify(item.title)
+    const slug = item.slug || slugify(item.title)
 
     return {
       title: item.title,
-      summary: item.summary ?? '',
+      summary: item.excerpt ?? '',
       publishedAt: item.publishedAt ?? null,
-      imageUrl: item.heroImage
-        ? urlFor(item.heroImage).width(720).url() || null
+      imageUrl: item.mainImage
+        ? urlFor(item.mainImage).width(720).url() || null
         : null,
       href: slug ? `/${type}/${slug}` : `/${type}`,
     }

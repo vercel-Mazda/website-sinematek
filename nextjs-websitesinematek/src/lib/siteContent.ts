@@ -4,7 +4,7 @@ export const navGroups = [
     items: [
       { label: 'Organisasi', href: '/organizations' },
       { label: 'Gedung', href: '/building' },
-      { label: 'Perpustakaan', href: '/library' },
+      { label: 'Perpustakaan Sinematek', href: '/library' },
     ],
   },
   {

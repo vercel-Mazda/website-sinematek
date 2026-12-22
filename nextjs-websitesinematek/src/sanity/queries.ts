@@ -9,9 +9,10 @@ export const TIMELINE_QUERY = `
     article->{
       _id,
       title,
-      heroImage,
+      "slug": slug.current,
+      mainImage,
       publishedAt,
-      summary
+      excerpt
     },
     poster->{
         _id,
